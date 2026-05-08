@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nice • Èze • Mônaco — Travel Command Center</title>
+  <style>
+    :root {
+      --mediterranean: #0f6f8f;
+      --deep-blue: #063949;
+      --aqua: #7ecad3;
+      --sand: #e8d8bd;
+      --warm-sand: #d8bd91;
+      --sage: #93a889;
+      --olive: #667658;
+      --ivory: #fbf7ef;
+      --paper: #fffaf1;
+      --soft-black: #162025;
+      --muted: #66737a;
+      --line: rgba(22, 32, 37, 0.12);
+      --card: rgba(255, 250, 241, 0.88);
+      --glass: rgba(255, 255, 255, 0.24);
+      --shadow: 0 20px 50px rgba(8, 32, 43, 0.16);
+      --shadow-soft: 0 10px 28px rgba(8, 32, 43, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --danger: #c96a3c;
+      --critical: #b84b35;
+      --gold: #b58b4a;
+      --green: #58765a;
+      --completed: rgba(22, 32, 37, 0.38);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--soft-black);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(126, 202, 211, 0.35), transparent 32%),
+        radial-gradient(circle at 88% 8%, rgba(216, 189, 145, 0.35), transparent 34%),
+        linear-gradient(180deg, #f8efe0 0%, #f7f3eb 42%, #edf5f4 100%);
+      min-height: 100vh;
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(5, 37, 51, 0.88), rgba(15, 111, 143, 0.70) 48%, rgba(232, 216, 189, 0.30)),
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,0.52), transparent 18%),
+        linear-gradient(140deg, #0b5067, #0f6f8f 45%, #e0c49b);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 0 35%, rgba(255,255,255,0.11) 36%, transparent 47%),
+        radial-gradient(circle at 18% 82%, rgba(255,255,255,0.22), transparent 24%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -52px;
+      height: 130px;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.40), transparent 38%),
+        linear-gradient(90deg, rgba(255,255,255,0.20), rgba(255,255,255,0.04));
+      transform: rotate(-2deg);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 30px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 520px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .date-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(14px);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    h1 {
+      margin: 46px 0 14px;
+      font-size: clamp(2.55rem, 12vw, 6.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.075em;
+      max-width: 960px;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      max-width: 780px;
+      font-size: clamp(1rem, 3.4vw, 1.35rem);
+      line-height: 1.55;
+      color: rgba(255,255,255,0.86);
+      margin: 0;
+    }
+
+    .hero-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .city-chip {
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.20);
+      backdrop-filter: blur(12px);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .status-board {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .status-card {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .status-label {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .status-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 14px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--soft-black);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+    }
+
+    .btn-light {
+      background: rgba(255,255,255,0.86);
+      color: var(--deep-blue);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.24);
+    }
+
+    .btn-secondary {
+      background: #f1e7d7;
+      color: var(--soft-black);
+      border: 1px solid rgba(22,32,37,0.08);
+    }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger {
+      background: rgba(201,106,60,0.12);
+      color: #963f29;
+      border: 1px solid rgba(201,106,60,0.25);
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fff, #f0d8ad, #7ecad3);
+      transition: width 0.28s ease;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 10px 10px 8px;
+      background: rgba(248, 243, 235, 0.76);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(22,32,37,0.06);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(22,32,37,0.10);
+      background: rgba(255,255,255,0.68);
+      color: var(--soft-black);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--soft-black);
+      color: #fff;
+      border-color: var(--soft-black);
+    }
+
+    main {
+      padding: 18px 14px 40px;
+    }
+
+    .section {
+      margin: 22px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 2px 14px;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--mediterranean);
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 6vw, 3.1rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .section-note {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.94rem;
+    }
+
+    .critical-grid,
+    .budget-grid,
+    .photo-grid,
+    .group-grid,
+    .map-grid,
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(22,32,37,0.08);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .panel.critical {
+      background:
+        linear-gradient(135deg, rgba(255,250,241,0.96), rgba(255,244,229,0.92)),
+        radial-gradient(circle at 0% 0%, rgba(201,106,60,0.14), transparent 36%);
+      border-color: rgba(201,106,60,0.25);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid rgba(22,32,37,0.06);
+    }
+
+    .mini-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .mini-item span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .day-card {
+      margin: 26px 0;
+      background: rgba(255, 250, 241, 0.72);
+      border: 1px solid rgba(22,32,37,0.08);
+      border-radius: 32px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .day-hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 170px;
+      background:
+        linear-gradient(135deg, rgba(6,57,73,0.88), rgba(15,111,143,0.58)),
+        radial-gradient(circle at 85% 10%, rgba(232,216,189,0.50), transparent 34%);
+      color: #fff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .day-hero.nice {
+      background:
+        linear-gradient(135deg, rgba(6,57,73,0.88), rgba(16,122,156,0.60)),
+        radial-gradient(circle at 82% 10%, rgba(232,216,189,0.55), transparent 36%);
+    }
+
+    .day-hero.eze {
+      background:
+        linear-gradient(135deg, rgba(65,82,61,0.88), rgba(147,168,137,0.62)),
+        radial-gradient(circle at 82% 8%, rgba(232,216,189,0.54), transparent 34%);
+    }
+
+    .day-hero.monaco {
+      background:
+        linear-gradient(135deg, rgba(22,32,37,0.92), rgba(181,139,74,0.58)),
+        radial-gradient(circle at 84% 6%, rgba(255,255,255,0.38), transparent 30%);
+    }
+
+    .day-hero.paris {
+      background:
+        linear-gradient(135deg, rgba(60,63,70,0.90), rgba(15,111,143,0.46)),
+        radial-gradient(circle at 84% 8%, rgba(232,216,189,0.40), transparent 34%);
+    }
+
+    .day-hero::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -60px;
+      top: -40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.20);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .day-date {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 900;
+      color: rgba(255,255,255,0.76);
+    }
+
+    .day-title {
+      margin: 6px 0 8px;
+      font-size: 1.85rem;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-weight: 850;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-meta span {
+      font-size: 0.78rem;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 16px;
+      padding-left: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      bottom: 18px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(15,111,143,0.75), rgba(181,139,74,0.26));
+      border-radius: 99px;
+    }
+
+    .step {
+      position: relative;
+      margin: 0 0 14px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(22,32,37,0.08);
+      box-shadow: 0 8px 24px rgba(8, 32, 43, 0.07);
+      overflow: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--mediterranean);
+      border: 3px solid var(--ivory);
+      box-shadow: 0 0 0 4px rgba(15,111,143,0.12);
+      z-index: 2;
+    }
+
+    .step.completed {
+      opacity: 0.55;
+    }
+
+    .step.completed .step-title,
+    .step.completed .step-desc {
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+    }
+
+    .step.highlight {
+      border-color: rgba(15,111,143,0.55);
+      box-shadow: 0 0 0 4px rgba(15,111,143,0.10), var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .step.critical-step {
+      border-color: rgba(201,106,60,0.32);
+    }
+
+    .step-inner {
+      padding: 14px;
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .time {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #edf6f6;
+      color: var(--deep-blue);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .step.completed .time {
+      background: rgba(22,32,37,0.08);
+      color: var(--completed);
+    }
+
+    .priority {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      padding: 7px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .priority.must {
+      color: #fff;
+      background: var(--soft-black);
+    }
+
+    .priority.optional {
+      color: var(--olive);
+      background: rgba(147,168,137,0.18);
+    }
+
+    .priority.time {
+      color: #9b462c;
+      background: rgba(201,106,60,0.14);
+    }
+
+    .step-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .city {
+      margin-top: 4px;
+      color: var(--mediterranean);
+      font-size: 0.84rem;
+      font-weight: 850;
+    }
+
+    .step-desc {
+      margin: 10px 0 0;
+      color: #415056;
+      line-height: 1.42;
+      font-size: 0.92rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      color: #334148;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(232,216,189,0.42);
+      border: 1px solid rgba(22,32,37,0.05);
+      font-weight: 760;
+    }
+
+    .duration {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .details {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(246, 239, 225, 0.72);
+      border: 1px solid rgba(22,32,37,0.06);
+      color: #425056;
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    .step.open .details {
+      display: block;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .actions.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .complete-btn {
+      border: 0;
+      background: var(--deep-blue);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 11px;
+      min-height: 40px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .complete-btn.done {
+      background: rgba(88,118,90,0.18);
+      color: var(--green);
+      border: 1px solid rgba(88,118,90,0.22);
+    }
+
+    .map-btn,
+    .copy-btn,
+    .detail-btn {
+      border: 1px solid rgba(22,32,37,0.10);
+      background: rgba(255,255,255,0.72);
+      color: var(--soft-black);
+      border-radius: 999px;
+      padding: 10px 11px;
+      min-height: 40px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .notes {
+      margin-top: 12px;
+    }
+
+    .notes label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+      color: var(--muted);
+      margin: 0 0 6px 2px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+      border: 1px solid rgba(22,32,37,0.10);
+      background: rgba(255,255,255,0.64);
+      border-radius: 16px;
+      padding: 11px;
+      outline: none;
+      color: var(--soft-black);
+      line-height: 1.35;
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: rgba(15,111,143,0.45);
+      box-shadow: 0 0 0 4px rgba(15,111,143,0.08);
+    }
+
+    .photo-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(22,32,37,0.08);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(8, 32, 43, 0.06);
+      transition: opacity 0.2s ease;
+    }
+
+    .photo-card.completed {
+      opacity: 0.55;
+    }
+
+    .photo-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .photo-meta {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .budget-table {
+      display: grid;
+      gap: 9px;
+    }
+
+    .budget-row {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(22,32,37,0.06);
+    }
+
+    .budget-row label {
+      font-weight: 850;
+      font-size: 0.92rem;
+    }
+
+    .budget-row input {
+      width: 100%;
+      border: 1px solid rgba(22,32,37,0.10);
+      background: rgba(255,255,255,0.78);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: right;
+      outline: none;
+      font-weight: 800;
+    }
+
+    .total-card {
+      background: linear-gradient(135deg, var(--deep-blue), var(--mediterranean));
+      color: #fff;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .total-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.74;
+      font-weight: 900;
+    }
+
+    .total-card .amount {
+      margin-top: 6px;
+      font-size: 2rem;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+    }
+
+    .group-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(22,32,37,0.08);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(8,32,43,0.06);
+    }
+
+    .group-card h3 {
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .group-card ul {
+      margin: 0;
+      padding-left: 19px;
+      color: #405057;
+      line-height: 1.48;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: rgba(22,32,37,0.92);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow-soft);
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      background: rgba(248, 243, 235, 0.82);
+      border-top: 1px solid rgba(22,32,37,0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .bottom-inner {
+      width: min(680px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 8px;
+    }
+
+    .empty {
+      display: none;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid rgba(22,32,37,0.08);
+      color: var(--muted);
+      text-align: center;
+      font-weight: 750;
+    }
+
+    .hidden-by-filter {
+      display: none !important;
+    }
+
+    @media (min-width: 720px) {
+      .hero-inner {
+        padding: 42px;
+      }
+
+      .status-board {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero-actions {
+        grid-template-columns: repeat(4, auto);
+        justify-content: start;
+      }
+
+      main {
+        padding: 28px 28px 60px;
+      }
+
+      .critical-grid,
+      .budget-grid,
+      .group-grid,
+      .checklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .photo-grid,
+      .map-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .day-card {
+        padding: 18px;
+      }
+
+      .day-hero {
+        min-height: 210px;
+        padding: 28px;
+      }
+
+      .timeline {
+        padding-left: 24px;
+      }
+
+      .timeline::before {
+        left: 12px;
+      }
+
+      .step::before {
+        left: -19px;
+      }
+
+      .step-inner {
+        padding: 18px;
+      }
+
+      .actions {
+        grid-template-columns: repeat(4, auto);
+        justify-content: start;
+      }
+
+      .actions.three {
+        grid-template-columns: repeat(3, auto);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .photo-grid,
+      .map-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .critical-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    @media print {
+      .sticky-nav,
+      .bottom-bar,
+      .hero-actions,
+      .actions,
+      .photo-actions,
+      textarea,
+      .toast {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .hero,
+      .day-card,
+      .panel {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-top">
+            <div class="eyebrow">✦ Travel Command Center</div>
+            <div class="date-pill">07/05 → 10/05</div>
+          </div>
+
+          <h1>Nice, Èze & Mônaco.</h1>
+          <p class="hero-subtitle">
+            Roteiro cinematográfico pela Riviera Francesa com logística crítica, checklist salvo,
+            mapas precisos, notas pessoais, fotos, gastos e divisão do grupo no Top Marques.
+          </p>
+
+          <div class="hero-cities">
+            <span class="city-chip">🌊 Nice</span>
+            <span class="city-chip">🏛️ Èze Village</span>
+            <span class="city-chip">🏎️ Mônaco</span>
+            <span class="city-chip">✨ Top Marques</span>
+          </div>
+
+          <div class="status-board">
+            <div class="status-card">
+              <div class="status-label">Progresso geral</div>
+              <div class="status-value" id="progressText">0 de 0 etapas</div>
+              <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Próximo foco</div>
+              <div class="status-value" id="nextFocus">Iniciar roteiro</div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Alerta principal</div>
+              <div class="status-value">Sair de Mônaco às 19h15</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-light" onclick="goNext()">Ver próximo passo</button>
+            <button class="btn btn-ghost" onclick="scrollToId('critical')">Logística crítica</button>
+            <button class="btn btn-ghost" onclick="scrollToId('photos')">Pontos de foto</button>
+            <button class="btn btn-ghost" onclick="openMainMaps()">Mapas principais</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sticky-nav">
+      <div class="filter-row" id="filters">
+        <button class="filter-btn active" data-filter="all">Tudo</button>
+        <button class="filter-btn" data-filter="nice">Nice</button>
+        <button class="filter-btn" data-filter="eze">Èze</button>
+        <button class="filter-btn" data-filter="monaco">Mônaco</button>
+        <button class="filter-btn" data-filter="transporte">Transporte</button>
+        <button class="filter-btn" data-filter="foto">Fotos</button>
+        <button class="filter-btn" data-filter="comida">Comida</button>
+        <button class="filter-btn" data-filter="evento">Top Marques</button>
+        <button class="filter-btn" data-filter="gratuito">Gratuitos</button>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section" id="critical">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Prioridade máxima</div>
+            <h2>Logística crítica</h2>
+            <p class="section-note">O bloco para evitar atraso, confusão de estação e esquecimento.</p>
+          </div>
+        </div>
+
+        <div class="critical-grid">
+          <div class="panel critical">
+            <div class="panel-title">
+              <h3>⚠️ Horários que mandam no roteiro</h3>
+            </div>
+            <div class="mini-list">
+              <div class="mini-item"><div>🚌</div><div><strong>Ida</strong><span>Quinta 07/05, 22h35 — Paris Bercy Seine. Troca em Aix-en-Provence.</span></div></div>
+              <div class="mini-item"><div>✈️</div><div><strong>Chegada em Nice</strong><span>Sexta 08/05, 11h55 — Nice Airport Terminal 1.</span></div></div>
+              <div class="mini-item"><div>🏔️</div><div><strong>Èze</strong><span>Chegar em Èze Village às 08h00. Não confundir com Èze-sur-Mer.</span></div></div>
+              <div class="mini-item"><div>🚨</div><div><strong>Saída de Mônaco</strong><span>Começar estação às 18h55 e sair de Mônaco às 19h15. Não passar disso.</span></div></div>
+              <div class="mini-item"><div>🚌</div><div><strong>Volta</strong><span>Sábado 09/05, 21h30 — Nice Airport T1 → Paris.</span></div></div>
+              <div class="mini-item"><div>🌅</div><div><strong>Chegada em Paris</strong><span>Domingo 10/05, manhã — final da viagem.</span></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h3>🎒 Checklist essencial</h3>
+            </div>
+            <div class="checklist-grid" id="quickChecklists"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="route">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Roteiro em tempo real</div>
+            <h2>Linha do tempo</h2>
+            <p class="section-note">Marque concluído, abra no Maps, copie endereço e escreva notas de cada etapa.</p>
+          </div>
+        </div>
+
+        <div id="days"></div>
+        <div class="empty" id="emptyState">Nenhuma etapa encontrada para esse filtro.</div>
+      </section>
+
+      <section class="section" id="groups">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Sábado • Mônaco</div>
+            <h2>Divisão do grupo</h2>
+            <p class="section-note">Top Marques no início, sem Nicole e Laura adiantarem os pontos principais.</p>
+          </div>
+        </div>
+
+        <div class="group-grid">
+          <div class="group-card">
+            <h3>🏎️ Guilherme + Arthur</h3>
+            <ul>
+              <li>12h30–14h30 — Top Marques Monaco.</li>
+              <li>Foco: supercars, hypercars, fotos, marcas raras e ambiente do evento.</li>
+              <li>Limite máximo dentro do evento: 14h50.</li>
+            </ul>
+          </div>
+
+          <div class="group-card">
+            <h3>🌴 Nicole + Laura</h3>
+            <ul>
+              <li>12h30–13h10 — Larvotto.</li>
+              <li>13h10–13h45 — Jardin Japonais.</li>
+              <li>13h45–14h25 — Região Grimaldi / Avenue Princesse Grace.</li>
+              <li>14h25–14h40 — retorno ao ponto de encontro.</li>
+            </ul>
+          </div>
+
+          <div class="group-card">
+            <h3>📍 Reencontro</h3>
+            <ul>
+              <li>14h40–15h00 — em frente ao Grimaldi Forum ou perto do Jardin Japonais.</li>
+              <li>Pausa rápida: banheiro, água, organizar rota e fotos rápidas.</li>
+            </ul>
+            <div class="actions">
+              <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Grimaldi+Forum+Monaco+10+Avenue+Princesse+Grace+98000+Monaco">Abrir Maps</a>
+              <button class="copy-btn" onclick="copyText('Grimaldi Forum Monaco, 10 Avenue Princesse Grace, 98000 Monaco')">Copiar ponto</button>
+            </div>
+          </div>
+
+          <div class="group-card">
+            <h3>✅ Regra importante</h3>
+            <ul>
+              <li>Nicole + Laura ficam perto do Grimaldi Forum.</li>
+              <li>Não adiantar Casino, Port Hercule, Palais, Monaco-Ville ou Musée Océanographique.</li>
+              <li>Todo mundo faz os pontos principais junto depois das 14h40.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="photos">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Côte d’Azur visual guide</div>
+            <h2>Pontos fotogênicos</h2>
+            <p class="section-note">Checklist separado para fotos tiradas, com melhor horário e tipo de foto.</p>
+          </div>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+      </section>
+
+      <section class="section" id="budget">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Controle financeiro</div>
+            <h2>Gastos da viagem</h2>
+            <p class="section-note">Edite os valores manualmente. Tudo fica salvo no navegador.</p>
+          </div>
+        </div>
+
+        <div class="budget-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <h3>💶 Orçamento por categoria</h3>
+              <button class="btn btn-small btn-secondary" onclick="resetBudget()">Zerar</button>
+            </div>
+            <div class="budget-table" id="budgetTable"></div>
+          </div>
+
+          <div class="total-card">
+            <div class="label">Total estimado</div>
+            <div class="amount" id="budgetTotal">€0,00</div>
+            <div class="label" style="margin-top:18px;">Total por pessoa</div>
+            <div class="amount" id="budgetPerPerson">€0,00</div>
+            <p style="margin:14px 0 0; color:rgba(255,255,255,0.78); line-height:1.45;">
+              Base de grupo: 4 pessoas. Top Marques pode ser individual; ajuste os valores conforme seus tickets reais.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="maps">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Atalhos úteis</div>
+            <h2>Mapas principais</h2>
+            <p class="section-note">Lista rápida para abrir lugares essenciais sem procurar na hora.</p>
+          </div>
+        </div>
+        <div class="map-grid" id="mainMaps"></div>
+      </section>
+
+      <section class="section">
+        <div class="panel">
+          <div class="panel-title">
+            <h3>⚙️ Controle do roteiro</h3>
+          </div>
+          <div class="hero-actions" style="grid-template-columns:1fr 1fr;">
+            <button class="btn btn-secondary" onclick="expandAll()">Expandir detalhes</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">Recolher detalhes</button>
+            <button class="btn btn-danger" onclick="resetProgress()">Resetar progresso</button>
+            <button class="btn btn-secondary" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="btn btn-primary" onclick="goNext()">Próximo passo</button>
+      <button class="btn btn-secondary" onclick="scrollToId('critical')">Alertas</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado.</div>
+
+  <script>
+    const STORAGE_PREFIX = "riviera_trip_2026_";
+
+    const days = [
+      {
+        id: "day-thu",
+        className: "paris",
+        date: "Quinta 07/05",
+        title: "Saída de Paris",
+        meta: ["Paris Bercy Seine", "Ônibus noturno", "Troca em Aix-en-Provence"],
+        steps: [
+          {
+            id: "thu-2235-paris",
+            time: "22h35",
+            title: "Saída de Paris Bercy Seine",
+            city: "Paris",
+            duration: "Ônibus noturno",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["transporte"],
+            map: "Paris Bercy Seine bus station, 210 Quai de Bercy, 75012 Paris",
+            description: "Embarque para Nice com troca em Aix-en-Provence.",
+            details: "Chegar com antecedência, confirmar plataforma no app/terminal e manter documento + bilhete acessíveis."
+          },
+          {
+            id: "thu-aix-transfer",
+            time: "Noite",
+            title: "Troca em Aix-en-Provence",
+            city: "Aix-en-Provence",
+            duration: "Conexão",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["transporte"],
+            map: "Aix-en-Provence bus station, Avenue de l'Europe, 13090 Aix-en-Provence",
+            description: "Troca de ônibus durante a madrugada.",
+            details: "Não dormir profundamente antes da troca. Conferir destino final: Nice Airport Terminal 1."
+          }
+        ]
+      },
+      {
+        id: "day-fri",
+        className: "nice",
+        date: "Sexta 08/05",
+        title: "Nice",
+        meta: ["Chegada 11h55", "Centro + mar", "Mirantes e fotos"],
+        steps: [
+          {
+            id: "fri-1155-airport",
+            time: "11h55",
+            title: "Chegada em Nice Airport Terminal 1",
+            city: "Nice",
+            duration: "Chegada",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "transporte"],
+            map: "Nice Côte d'Azur Airport Terminal 1, 06000 Nice",
+            description: "Chegada em Nice. Ir para o Villa Saint Exupery Beach Hostel.",
+            details: "Objetivo: sair do aeroporto sem enrolar e ir direto para o centro/hostel."
+          },
+          {
+            id: "fri-1245-hostel",
+            time: "12h45–13h15",
+            title: "Villa Saint Exupery Beach Hostel",
+            city: "Nice",
+            duration: "30 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "transporte"],
+            map: "Villa Saint Exupery Beach Hostel, 6 Rue Sacha Guitry, 06000 Nice",
+            description: "Chegar no hostel, deixar mochila na recepção e guardar bagagem se o check-in não estiver liberado.",
+            details: "Hostel central, perto de Jean Médecin / Place Masséna. Isso facilita fazer quase tudo a pé."
+          },
+          {
+            id: "fri-1315-lunch",
+            time: "13h15–13h55",
+            title: "Almoço rápido/médio",
+            city: "Nice",
+            duration: "40 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "comida"],
+            map: "Place Masséna Nice restaurants and boulangeries",
+            description: "Algo simples: boulangerie, sanduíche, kebab leve, supermercado ou menu barato.",
+            details: "Não gastar muito tempo. É só abastecer para começar o roteiro de fotos."
+          },
+          {
+            id: "fri-1400-vieuxnice",
+            time: "14h00–15h30",
+            title: "Vieux Nice + Cours Saleya",
+            city: "Nice",
+            duration: "1h30",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "foto", "gratuito"],
+            map: "Cours Saleya, 06300 Nice",
+            description: "Ruas antigas, fachadas coloridas, vielas, lojas, cafés e fotos nas ruas estreitas.",
+            details: "Primeiro bloco fotogênico de Nice. Fazer a pé, sem pressa demais, mas sem perder o ritmo."
+          },
+          {
+            id: "fri-1530-promenade",
+            time: "15h30–16h15",
+            title: "Promenade des Anglais",
+            city: "Nice",
+            duration: "45 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "foto", "gratuito"],
+            map: "Promenade des Anglais, Nice",
+            description: "Beira-mar, praia de pedras, mar azul e vibe Côte d’Azur.",
+            details: "Caminhar até a orla e fazer fotos abertas com o Mediterrâneo."
+          },
+          {
+            id: "fri-1615-colline",
+            time: "16h15–17h45",
+            title: "Colline du Château + Tour Bellanda",
+            city: "Nice",
+            duration: "1h30",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "foto", "gratuito", "mirante"],
+            map: "Colline du Château, Nice",
+            description: "Vista da Baie des Anges, Vieux Nice, Port Lympia, Tour Bellanda e fotos de fim de tarde.",
+            details: "Se tiver que escolher só um mirante em Nice, é esse. Prioridade máxima."
+          },
+          {
+            id: "fri-1745-port",
+            time: "17h45–18h20",
+            title: "Port Lympia",
+            city: "Nice",
+            duration: "35 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "foto", "gratuito"],
+            map: "Port Lympia, Nice",
+            description: "Barcos, fachadas coloridas, vista da cidade e fotos com montanha e mar.",
+            details: "Descer da Colline para o porto e fazer um bloco visual rápido."
+          },
+          {
+            id: "fri-1820-ilovenice",
+            time: "18h20–18h45",
+            title: "Quai Rauba Capeu / I Love Nice",
+            city: "Nice",
+            duration: "25 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "foto", "gratuito", "mirante"],
+            map: "I Love Nice, Quai Rauba Capeu, 06300 Nice",
+            description: "Foto clássica com vista da Baie des Anges, mar ao fundo e ponto bom para foto de grupo.",
+            details: "Encaixe curto que vale muito. Fazer foto clássica e seguir."
+          },
+          {
+            id: "fri-1845-massena",
+            time: "18h45–19h30",
+            title: "Place Masséna",
+            city: "Nice",
+            duration: "45 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "foto", "gratuito"],
+            map: "Place Masséna, Nice",
+            description: "Voltar caminhando para o centro. Place Masséna, Fontaine du Soleil e fotos com luz de fim de dia.",
+            details: "Ponto central e bonito para fechar o roteiro visual de sexta."
+          },
+          {
+            id: "fri-1930-dinner",
+            time: "19h30–20h15",
+            title: "Jantar simples",
+            city: "Nice",
+            duration: "45 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "comida"],
+            map: "Place Masséna Nice cheap food",
+            description: "Jantar perto do centro ou hostel.",
+            details: "Manter simples e barato. Sábado será intenso."
+          },
+          {
+            id: "fri-2015-carrefour",
+            time: "20h15–20h45",
+            title: "Carrefour / compras para sábado",
+            city: "Nice",
+            duration: "30 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice", "comida"],
+            map: "Carrefour City near Place Masséna Nice",
+            description: "Comprar água, sanduíche/wrap, banana/fruta, iogurte, snack leve e algo para antes do ônibus de volta.",
+            details: "Essas compras evitam restaurante caro em Mônaco e economizam tempo no sábado."
+          },
+          {
+            id: "fri-2130-sleep",
+            time: "21h30–22h30",
+            title: "Hostel / dormir cedo",
+            city: "Nice",
+            duration: "1h",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["nice"],
+            map: "Villa Saint Exupery Beach Hostel, 6 Rue Sacha Guitry, 06000 Nice",
+            description: "Voltar para o hostel e dormir cedo.",
+            details: "Sábado começa muito cedo. Deixar mochila pequena organizada antes de dormir."
+          }
+        ]
+      },
+      {
+        id: "day-sat-eze",
+        className: "eze",
+        date: "Sábado 09/05",
+        title: "Èze Village",
+        meta: ["Acordar 06h20", "Chegar 08h00", "Jardin Exotique 09h00"],
+        steps: [
+          {
+            id: "sat-0620-wake",
+            time: "06h20–06h35",
+            title: "Acordar + café rápido",
+            city: "Nice",
+            duration: "15 min",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["nice", "comida"],
+            map: "Villa Saint Exupery Beach Hostel, 6 Rue Sacha Guitry, 06000 Nice",
+            description: "Acordar, café rápido e pegar mochila pequena.",
+            details: "Levar documento, cartão, ingresso Top Marques, água, lanche, power bank, óculos de sol, casaco leve e mochila pequena."
+          },
+          {
+            id: "sat-0650-leave-nice",
+            time: "06h50",
+            title: "Saída de Nice",
+            city: "Nice",
+            duration: "Transporte",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["nice", "eze", "transporte"],
+            map: "Nice Ville station to Èze Village",
+            description: "Sair cedo é essencial para chegar em Èze Village às 08h00.",
+            details: "Conferir rota exata no dia. Atenção: destino é Èze Village, não Èze-sur-Mer."
+          },
+          {
+            id: "sat-0800-eze-arrival",
+            time: "08h00",
+            title: "Chegada em Èze Village",
+            city: "Èze",
+            duration: "Chegada",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["eze", "foto", "gratuito"],
+            map: "Èze Village, 06360 Èze, France",
+            description: "Chegar às 08h00 é perfeito, porque o vilarejo ainda estará mais vazio.",
+            details: "Começar pelas ruelas antes da abertura do Jardin Exotique."
+          },
+          {
+            id: "sat-0800-ruelles",
+            time: "08h00–09h00",
+            title: "Ruelas de Èze Village",
+            city: "Èze",
+            duration: "1h",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["eze", "foto", "gratuito"],
+            map: "Èze Village old town, 06360 Èze",
+            description: "Ruelas medievais, escadas, portas antigas, fachadas de pedra, plantas e pontos vazios para foto.",
+            details: "Melhor horário para fotos sem multidão. Fazer com calma, mas entrar no Jardin às 09h."
+          },
+          {
+            id: "sat-0900-jardin-eze",
+            time: "09h00–10h20",
+            title: "Jardin Exotique d’Èze",
+            city: "Èze",
+            duration: "1h20",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["eze", "foto", "mirante"],
+            map: "Jardin Exotique d’Èze, Rue du Château, 06360 Èze",
+            description: "Vista panorâmica do Mediterrâneo, mirantes, jardins e fotos no alto.",
+            details: "Obrigatório. Tempo ideal entre 1h e 1h20."
+          },
+          {
+            id: "sat-1020-last-eze",
+            time: "10h20–10h50",
+            title: "Últimas fotos + pausa",
+            city: "Èze",
+            duration: "30 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["eze", "foto", "comida"],
+            map: "Èze Village, 06360 Èze",
+            description: "Últimas ruelas, banheiro, água e organizar saída.",
+            details: "Não atrasar muito. O objetivo é sair de Èze às 11h00."
+          },
+          {
+            id: "sat-1100-eze-monaco",
+            time: "11h00–12h00",
+            title: "Èze → Mônaco",
+            city: "Èze / Mônaco",
+            duration: "1h",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["eze", "monaco", "transporte"],
+            map: "Èze Village to Grimaldi Forum Monaco",
+            description: "Sair de Èze para Mônaco. Meta: chegar por volta de 12h00.",
+            details: "Ir direto para região do Grimaldi Forum / Larvotto, porque o Top Marques será no início."
+          }
+        ]
+      },
+      {
+        id: "day-sat-monaco",
+        className: "monaco",
+        date: "Sábado 09/05",
+        title: "Mônaco + Top Marques",
+        meta: ["Top Marques no início", "Casino antes do fim", "Sair 19h15"],
+        steps: [
+          {
+            id: "sat-1200-monaco-snack",
+            time: "12h00–12h30",
+            title: "Chegada em Mônaco + lanche rápido",
+            city: "Mônaco",
+            duration: "30 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "comida"],
+            map: "Grimaldi Forum Monaco, 10 Avenue Princesse Grace, 98000 Monaco",
+            description: "Todo mundo junto. Comer o lanche comprado em Nice.",
+            details: "Não vale gastar tempo nem dinheiro com restaurante em Mônaco nesse roteiro."
+          },
+          {
+            id: "sat-1230-topmarques",
+            time: "12h30–14h30",
+            title: "Guilherme + Arthur — Top Marques Monaco",
+            city: "Mônaco",
+            duration: "2h",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "evento", "foto"],
+            map: "Top Marques Monaco Grimaldi Forum, 10 Avenue Princesse Grace, 98000 Monaco",
+            description: "Supercars, hypercars, marcas raras, fotos e ambiente do evento.",
+            details: "Se estiver muito bom, limite máximo 14h50. Não perder tempo lendo tudo."
+          },
+          {
+            id: "sat-1230-larvotto",
+            time: "12h30–13h10",
+            title: "Nicole + Laura — Larvotto",
+            city: "Mônaco",
+            duration: "40 min",
+            priority: "optional",
+            priorityText: "Grupo 2",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Larvotto Beach, Monaco",
+            description: "Praia, promenade, fotos com mar e caminhada leve.",
+            details: "Rota próxima ao Grimaldi Forum para não adiantar os pontos principais."
+          },
+          {
+            id: "sat-1310-jardin-japonais",
+            time: "13h10–13h45",
+            title: "Nicole + Laura — Jardin Japonais",
+            city: "Mônaco",
+            duration: "35 min",
+            priority: "optional",
+            priorityText: "Grupo 2",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Jardin Japonais de Monaco, Avenue Princesse Grace, 98000 Monaco",
+            description: "Jardim gratuito, bonito, perto do Grimaldi Forum e bom para fotos.",
+            details: "Ficar na região para facilitar o reencontro."
+          },
+          {
+            id: "sat-1345-grimaldi",
+            time: "13h45–14h25",
+            title: "Nicole + Laura — Região Grimaldi / Avenue Princesse Grace",
+            city: "Mônaco",
+            duration: "40 min",
+            priority: "optional",
+            priorityText: "Grupo 2",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Avenue Princesse Grace, Monaco",
+            description: "Caminhada leve, fotos e arquitetura elegante sem se afastar demais.",
+            details: "Às 14h25, começar a voltar ao ponto de encontro."
+          },
+          {
+            id: "sat-1440-reunion",
+            time: "14h40–15h00",
+            title: "Reencontro do grupo",
+            city: "Mônaco",
+            duration: "20 min",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["monaco", "transporte"],
+            map: "Grimaldi Forum Monaco, 10 Avenue Princesse Grace, 98000 Monaco",
+            description: "Pausa rápida: banheiro, água, organizar rota e fotos rápidas.",
+            details: "Ponto de encontro: em frente ao Grimaldi Forum ou perto do Jardin Japonais."
+          },
+          {
+            id: "sat-1500-casino",
+            time: "15h00–15h50",
+            title: "Casino de Monte-Carlo + Casino Gardens",
+            city: "Mônaco",
+            duration: "50 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Casino de Monte-Carlo, Place du Casino, 98000 Monaco",
+            description: "Casino por fora, Hôtel de Paris, praça do Casino, carros na frente, Casino Gardens e fotos elegantes.",
+            details: "Esse é um dos pontos mais “Mônaco” do roteiro. Não fica para o final."
+          },
+          {
+            id: "sat-1550-port-hercule",
+            time: "15h50–16h30",
+            title: "Port Hercule",
+            city: "Mônaco",
+            duration: "40 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Port Hercule, Monaco",
+            description: "Iates, vista da cidade, prédios de Mônaco, pontos do circuito de F1 e fotos com porto e montanha.",
+            details: "Bloco obrigatório e muito fotogênico."
+          },
+          {
+            id: "sat-1630-rampe-major",
+            time: "16h30–17h00",
+            title: "Rampe Major",
+            city: "Mônaco",
+            duration: "30 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "foto", "gratuito", "mirante"],
+            map: "Rampe Major, Monaco",
+            description: "Subida histórica em direção ao Rocher, com pedra, arcos, vista para o porto e estética clássica.",
+            details: "Melhor do que simplesmente ir direto para o Palais."
+          },
+          {
+            id: "sat-1700-palais",
+            time: "17h00–17h40",
+            title: "Place du Palais + vista para Port Hercule",
+            city: "Mônaco",
+            duration: "40 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "foto", "gratuito", "mirante"],
+            map: "Place du Palais, 98015 Monaco",
+            description: "Palais Princier por fora, mirante para Port Hercule e fotos clássicas do alto.",
+            details: "Um dos melhores mirantes gratuitos de Mônaco."
+          },
+          {
+            id: "sat-1740-monaco-ville",
+            time: "17h40–18h10",
+            title: "Monaco-Ville / Le Rocher",
+            city: "Mônaco",
+            duration: "30 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Monaco-Ville, Monaco",
+            description: "Ruelas antigas, fachadas antigas, lojinhas e atmosfera histórica.",
+            details: "Esse bloco mostra Mônaco além de carros, casino e porto."
+          },
+          {
+            id: "sat-1810-oceanographique",
+            time: "18h10–18h35",
+            title: "Musée Océanographique por fora",
+            city: "Mônaco",
+            duration: "25 min",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["monaco", "foto", "gratuito"],
+            map: "Musée Océanographique de Monaco, Avenue Saint-Martin, 98000 Monaco",
+            description: "Fachada monumental, fotos, vista do mar e área ao redor.",
+            details: "Não entrar, porque tomaria muito tempo. Por fora vale muito."
+          },
+          {
+            id: "sat-1835-fort-antoine",
+            time: "18h35–18h55",
+            title: "Fort Antoine",
+            city: "Mônaco",
+            duration: "20 min",
+            priority: "optional",
+            priorityText: "Se der tempo",
+            tags: ["monaco", "foto", "gratuito", "mirante"],
+            map: "Fort Antoine Theatre, Avenue de la Quarantaine, 98000 Monaco",
+            description: "Fotos mais calmas, vista, clima menos lotado e ponto bonito perto do Museu Oceanográfico.",
+            details: "Se estiverem atrasados, fazer mais rápido. Mas vale tentar passar."
+          },
+          {
+            id: "sat-1855-station-walk",
+            time: "18h55–19h15",
+            title: "Caminhar para estação / saída de Mônaco",
+            city: "Mônaco",
+            duration: "20 min",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["monaco", "transporte"],
+            map: "Monaco-Monte-Carlo Station, Monaco",
+            description: "Começar a ir para a estação Monaco-Monte-Carlo. Não esperar passar das 19h15.",
+            details: "Esse é o ponto mais importante de controle de horário no sábado."
+          },
+          {
+            id: "sat-1915-train-nice",
+            time: "19h15",
+            title: "Sair de Mônaco",
+            city: "Mônaco / Nice",
+            duration: "Trem",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["monaco", "nice", "transporte"],
+            map: "Monaco-Monte-Carlo Station to Nice Saint-Augustin Station",
+            description: "Pegar trem para Nice / Nice Saint-Augustin.",
+            details: "Meta: estar no Nice Airport Terminal 1 entre 20h15 e 20h30."
+          },
+          {
+            id: "sat-2015-airport",
+            time: "20h15–20h30",
+            title: "Meta: Nice Airport Terminal 1",
+            city: "Nice",
+            duration: "Margem",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["nice", "transporte"],
+            map: "Nice Côte d'Azur Airport Terminal 1, 06000 Nice",
+            description: "Chegar com margem para achar o ponto do FlixBus, banheiro, água e imprevistos.",
+            details: "Não correr. A margem é parte do plano."
+          },
+          {
+            id: "sat-2130-bus-paris",
+            time: "21h30",
+            title: "Ônibus Nice Airport T1 → Paris",
+            city: "Nice",
+            duration: "Ônibus noturno",
+            priority: "time",
+            priorityText: "Crítico",
+            tags: ["nice", "transporte"],
+            map: "Nice Côte d'Azur Airport Terminal 1 bus station",
+            description: "Ônibus de volta para Paris.",
+            details: "Manter bilhete, documento, água e snack acessíveis."
+          }
+        ]
+      },
+      {
+        id: "day-sun",
+        className: "paris",
+        date: "Domingo 10/05",
+        title: "Chegada em Paris",
+        meta: ["Fim da viagem", "Organizar fotos", "Descansar"],
+        steps: [
+          {
+            id: "sun-arrival-paris",
+            time: "Manhã",
+            title: "Chegada em Paris",
+            city: "Paris",
+            duration: "Final",
+            priority: "must",
+            priorityText: "Obrigatório",
+            tags: ["transporte"],
+            map: "Paris Bercy Seine, 210 Quai de Bercy, 75012 Paris",
+            description: "Chegada final depois do ônibus noturno.",
+            details: "Separar fotos favoritas, gastos reais e notas principais da viagem."
+          }
+        ]
+      }
+    ];
+
+    const photos = [
+      ["photo-vieux-nice", "Vieux Nice", "Nice", "14h00–15h00", "Ruas estreitas, fachadas coloridas, walking shots", "Vieux Nice, Nice", ["nice", "foto", "gratuito"]],
+      ["photo-cours-saleya", "Cours Saleya", "Nice", "14h00–15h30", "Mercado, cafés, fachadas e atmosfera local", "Cours Saleya, 06300 Nice", ["nice", "foto", "gratuito"]],
+      ["photo-promenade", "Promenade des Anglais", "Nice", "15h30–16h15", "Mar azul, praia de pedras e vibe Côte d’Azur", "Promenade des Anglais, Nice", ["nice", "foto", "gratuito"]],
+      ["photo-colline", "Colline du Château", "Nice", "16h15–17h45", "Mirante principal da Baie des Anges", "Colline du Château, Nice", ["nice", "foto", "gratuito", "mirante"]],
+      ["photo-tour-bellanda", "Tour Bellanda", "Nice", "Fim de tarde", "Vista elevada, mar e Vieux Nice", "Tour Bellanda, Nice", ["nice", "foto", "gratuito", "mirante"]],
+      ["photo-port-lympia", "Port Lympia", "Nice", "17h45–18h20", "Barcos, fachadas e montanha", "Port Lympia, Nice", ["nice", "foto", "gratuito"]],
+      ["photo-rauba", "Quai Rauba Capeu / I Love Nice", "Nice", "18h20–18h45", "Foto clássica de grupo com Baie des Anges", "I Love Nice, Quai Rauba Capeu, Nice", ["nice", "foto", "gratuito"]],
+      ["photo-eze-village", "Èze Village", "Èze", "08h00–09h00", "Ruelas medievais, pedra, portas e plantas", "Èze Village, 06360 Èze", ["eze", "foto", "gratuito"]],
+      ["photo-jardin-eze", "Jardin Exotique d’Èze", "Èze", "09h00–10h20", "Vista panorâmica do Mediterrâneo", "Jardin Exotique d’Èze, Rue du Château, 06360 Èze", ["eze", "foto", "mirante"]],
+      ["photo-casino", "Casino de Monte-Carlo", "Mônaco", "15h00–15h50", "Old money, carros, praça e arquitetura", "Casino de Monte-Carlo, Place du Casino, Monaco", ["monaco", "foto", "gratuito"]],
+      ["photo-port-hercule", "Port Hercule", "Mônaco", "15h50–16h30", "Iates, cidade, montanha e circuito de F1", "Port Hercule, Monaco", ["monaco", "foto", "gratuito"]],
+      ["photo-rampe", "Rampe Major", "Mônaco", "16h30–17h00", "Arcos, pedra, subida histórica e vista do porto", "Rampe Major, Monaco", ["monaco", "foto", "gratuito", "mirante"]],
+      ["photo-palais", "Place du Palais", "Mônaco", "17h00–17h40", "Palais Princier e mirante para Port Hercule", "Place du Palais, Monaco", ["monaco", "foto", "gratuito", "mirante"]],
+      ["photo-monaco-ville", "Monaco-Ville", "Mônaco", "17h40–18h10", "Ruelas antigas e atmosfera histórica", "Monaco-Ville, Monaco", ["monaco", "foto", "gratuito"]],
+      ["photo-oceanographique", "Musée Océanographique por fora", "Mônaco", "18h10–18h35", "Fachada monumental e vista do mar", "Musée Océanographique de Monaco, Avenue Saint-Martin, Monaco", ["monaco", "foto", "gratuito"]],
+      ["photo-fort-antoine", "Fort Antoine", "Mônaco", "18h35–18h55", "Vista calma e menos lotada", "Fort Antoine Theatre, Avenue de la Quarantaine, Monaco", ["monaco", "foto", "gratuito", "mirante"]],
+      ["photo-jardin-japonais", "Jardin Japonais", "Mônaco", "13h10–13h45", "Jardim gratuito e fotos tranquilas", "Jardin Japonais de Monaco, Avenue Princesse Grace, Monaco", ["monaco", "foto", "gratuito"]],
+      ["photo-larvotto", "Larvotto", "Mônaco", "12h30–13h10", "Praia, promenade e mar", "Larvotto Beach, Monaco", ["monaco", "foto", "gratuito"]]
+    ];
+
+    const quickChecklists = [
+      {
+        title: "Antes de sair do hostel",
+        items: [
+          "Documento",
+          "Cartão",
+          "Ingresso Top Marques",
+          "Água",
+          "Lanche",
+          "Power bank",
+          "Óculos de sol",
+          "Casaco leve",
+          "Mochila pequena"
+        ]
+      },
+      {
+        title: "Antes de sair de Mônaco",
+        items: [
+          "Começar estação às 18h55",
+          "Trem até Nice / Saint-Augustin",
+          "Meta aeroporto 20h15–20h30",
+          "Bilhete do FlixBus acessível",
+          "Água / banheiro antes do ônibus",
+          "Não esperar passar de 19h15"
+        ]
+      }
+    ];
+
+    const budgetItems = [
+      ["transportIda", "Transporte ida"],
+      ["transportVolta", "Transporte volta"],
+      ["hostel", "Hostel"],
+      ["transportLocal", "Transporte local"],
+      ["comida", "Comida"],
+      ["topMarques", "Top Marques"],
+      ["extras", "Extras"]
+    ];
+
+    const mainMapItems = [
+      ["Paris Bercy Seine", "Paris Bercy Seine, 210 Quai de Bercy, 75012 Paris"],
+      ["Nice Airport Terminal 1", "Nice Côte d'Azur Airport Terminal 1, 06000 Nice"],
+      ["Villa Saint Exupery Beach Hostel", "Villa Saint Exupery Beach Hostel, 6 Rue Sacha Guitry, 06000 Nice"],
+      ["Cours Saleya", "Cours Saleya, 06300 Nice"],
+      ["Colline du Château", "Colline du Château, Nice"],
+      ["Èze Village", "Èze Village, 06360 Èze"],
+      ["Jardin Exotique d’Èze", "Jardin Exotique d’Èze, Rue du Château, 06360 Èze"],
+      ["Grimaldi Forum / Top Marques", "Grimaldi Forum Monaco, 10 Avenue Princesse Grace, 98000 Monaco"],
+      ["Jardin Japonais", "Jardin Japonais de Monaco, Avenue Princesse Grace, Monaco"],
+      ["Casino de Monte-Carlo", "Casino de Monte-Carlo, Place du Casino, Monaco"],
+      ["Port Hercule", "Port Hercule, Monaco"],
+      ["Monaco-Monte-Carlo Station", "Monaco-Monte-Carlo Station, Monaco"]
+    ];
+
+    function key(name) {
+      return STORAGE_PREFIX + name;
+    }
+
+    function mapsUrl(query) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    function getAllSteps() {
+      return days.flatMap(day => day.steps);
+    }
+
+    function isDone(id) {
+      return localStorage.getItem(key("done_" + id)) === "1";
+    }
+
+    function setDone(id, value) {
+      localStorage.setItem(key("done_" + id), value ? "1" : "0");
+    }
+
+    function renderDays() {
+      const container = document.getElementById("days");
+      container.innerHTML = "";
+
+      days.forEach(day => {
+        const dayEl = document.createElement("article");
+        dayEl.className = "day-card";
+        dayEl.dataset.day = day.id;
+
+        dayEl.innerHTML = `
+          <div class="day-hero ${day.className}">
+            <div class="day-date">${day.date}</div>
+            <div class="day-title">${day.title}</div>
+            <div class="day-meta">${day.meta.map(m => `<span>${m}</span>`).join("")}</div>
+          </div>
+          <div class="timeline">
+            ${day.steps.map(stepTemplate).join("")}
+          </div>
+        `;
+
+        container.appendChild(dayEl);
+      });
+
+      hydrateStepStates();
+      bindNotes();
+      updateProgress();
+    }
+
+    function stepTemplate(step) {
+      const completed = isDone(step.id);
+      const tags = step.tags || [];
+      const tagText = tags.map(t => `<span class="tag">${tagLabel(t)}</span>`).join("");
+      const priorityClass = step.priority || "must";
+
+      return `
+        <div class="step ${completed ? "completed" : ""} ${priorityClass === "time" ? "critical-step" : ""}"
+             id="${step.id}"
+             data-step-id="${step.id}"
+             data-tags="${tags.join(" ")}">
+          <div class="step-inner">
+            <div class="step-top">
+              <div class="time">${step.time}</div>
+              <div class="priority ${priorityClass}">${step.priorityText}</div>
+            </div>
+
+            <div class="step-title-row">
+              <div>
+                <h3 class="step-title">${step.title}</h3>
+                <div class="city">${step.city}</div>
+              </div>
+            </div>
+
+            <p class="step-desc">${step.description}</p>
+            <div class="duration">⏱️ Tempo estimado: ${step.duration}</div>
+            <div class="tag-row">${tagText}</div>
+
+            <div class="details">${step.details}</div>
+
+            <div class="actions">
+              <button class="complete-btn ${completed ? "done" : ""}" onclick="toggleStep('${step.id}')">
+                ${completed ? "Concluído" : "Concluir"}
+              </button>
+              <a class="map-btn" target="_blank" rel="noopener" href="${mapsUrl(step.map)}">Maps</a>
+              <button class="copy-btn" onclick="copyText('${escapeQuotes(step.map)}')">Copiar</button>
+              <button class="detail-btn" onclick="toggleDetails('${step.id}')">Detalhes</button>
+            </div>
+
+            <div class="notes">
+              <label for="note-${step.id}">Notas pessoais</label>
+              <textarea id="note-${step.id}" data-note-id="${step.id}" placeholder="Ex.: melhor foto aqui, muito cheio, gastei X, voltar depois..."></textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function tagLabel(tag) {
+      const labels = {
+        nice: "Nice",
+        eze: "Èze",
+        monaco: "Mônaco",
+        transporte: "transporte",
+        foto: "foto",
+        comida: "comida",
+        evento: "Top Marques",
+        gratuito: "gratuito",
+        mirante: "mirante"
+      };
+      return labels[tag] || tag;
+    }
+
+    function escapeQuotes(text) {
+      return String(text).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function hydrateStepStates() {
+      document.querySelectorAll(".step").forEach(step => {
+        const id = step.dataset.stepId;
+        const done = isDone(id);
+        step.classList.toggle("completed", done);
+        const btn = step.querySelector(".complete-btn");
+        if (btn) {
+          btn.classList.toggle("done", done);
+          btn.textContent = done ? "Concluído" : "Concluir";
+        }
+      });
+    }
+
+    function toggleStep(id) {
+      const next = !isDone(id);
+      setDone(id, next);
+      hydrateStepStates();
+      updateProgress();
+      applyCurrentFilter();
+    }
+
+    function toggleDetails(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    }
+
+    function expandAll() {
+      document.querySelectorAll(".step").forEach(el => el.classList.add("open"));
+      showToast("Detalhes expandidos.");
+    }
+
+    function collapseAll() {
+      document.querySelectorAll(".step").forEach(el => el.classList.remove("open"));
+      showToast("Detalhes recolhidos.");
+    }
+
+    function bindNotes() {
+      document.querySelectorAll("textarea[data-note-id]").forEach(area => {
+        const id = area.dataset.noteId;
+        area.value = localStorage.getItem(key("note_" + id)) || "";
+        area.addEventListener("input", () => {
+          localStorage.setItem(key("note_" + id), area.value);
+        });
+      });
+    }
+
+    function updateProgress() {
+      const steps = getAllSteps();
+      const completed = steps.filter(s => isDone(s.id)).length;
+      const total = steps.length;
+      const percentage = total ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${completed} de ${total} etapas concluídas`;
+      document.getElementById("progressBar").style.width = percentage + "%";
+
+      const next = steps.find(s => !isDone(s.id));
+      document.getElementById("nextFocus").textContent = next ? `${next.time} • ${next.title}` : "Viagem concluída";
+    }
+
+    function goNext() {
+      document.querySelectorAll(".step").forEach(el => el.classList.remove("highlight"));
+
+      const next = getAllSteps().find(s => !isDone(s.id));
+      if (!next) {
+        showToast("Tudo concluído. Viagem fechada com sucesso.");
+        return;
+      }
+
+      const activeFilter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
+      if (activeFilter !== "all") {
+        setFilter("all");
+      }
+
+      const el = document.getElementById(next.id);
+      if (el) {
+        el.classList.add("highlight");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => el.classList.remove("highlight"), 4200);
+      }
+    }
+
+    function resetProgress() {
+      const confirmReset = confirm("Resetar progresso, fotos e notas? Os gastos serão mantidos.");
+      if (!confirmReset) return;
+
+      getAllSteps().forEach(step => {
+        localStorage.removeItem(key("done_" + step.id));
+        localStorage.removeItem(key("note_" + step.id));
+      });
+
+      photos.forEach(photo => localStorage.removeItem(key("photo_" + photo[0])));
+      renderDays();
+      renderPhotos();
+      updateProgress();
+      showToast("Progresso resetado.");
+    }
+
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setFilter(filter) {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      applyCurrentFilter();
+    }
+
+    function applyCurrentFilter() {
+      const filter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
+      let visibleSteps = 0;
+
+      document.querySelectorAll(".step").forEach(step => {
+        const tags = step.dataset.tags || "";
+        const visible = filter === "all" || tags.split(" ").includes(filter);
+        step.classList.toggle("hidden-by-filter", !visible);
+        if (visible) visibleSteps++;
+      });
+
+      document.querySelectorAll(".day-card").forEach(day => {
+        const visibleInside = day.querySelectorAll(".step:not(.hidden-by-filter)").length > 0;
+        day.classList.toggle("hidden-by-filter", !visibleInside);
+      });
+
+      document.getElementById("emptyState").style.display = visibleSteps ? "none" : "block";
+    }
+
+    document.getElementById("filters").addEventListener("click", event => {
+      const btn = event.target.closest(".filter-btn");
+      if (!btn) return;
+      setFilter(btn.dataset.filter);
+    });
+
+    function renderPhotos() {
+      const grid = document.getElementById("photoGrid");
+      grid.innerHTML = photos.map(photo => {
+        const [id, name, city, bestTime, type, query, tags] = photo;
+        const done = localStorage.getItem(key("photo_" + id)) === "1";
+        return `
+          <article class="photo-card ${done ? "completed" : ""}" id="${id}" data-tags="${tags.join(" ")}">
+            <h3>${name}</h3>
+            <div class="photo-meta">
+              <strong>${city}</strong><br>
+              Melhor horário: ${bestTime}<br>
+              Tipo: ${type}
+            </div>
+            <div class="photo-actions">
+              <button class="complete-btn ${done ? "done" : ""}" onclick="togglePhoto('${id}')">${done ? "Foto tirada" : "Foto tirada"}</button>
+              <a class="map-btn" target="_blank" rel="noopener" href="${mapsUrl(query)}">Maps</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function togglePhoto(id) {
+      const done = localStorage.getItem(key("photo_" + id)) === "1";
+      localStorage.setItem(key("photo_" + id), done ? "0" : "1");
+      renderPhotos();
+    }
+
+    function renderQuickChecklists() {
+      const container = document.getElementById("quickChecklists");
+      container.innerHTML = quickChecklists.map((list, listIndex) => `
+        <div class="mini-list">
+          <div class="mini-item" style="grid-template-columns:1fr;">
+            <div>
+              <strong>${list.title}</strong>
+              <div style="display:grid; gap:7px; margin-top:10px;">
+                ${list.items.map((item, itemIndex) => {
+                  const id = `quick_${listIndex}_${itemIndex}`;
+                  const checked = localStorage.getItem(key(id)) === "1";
+                  return `
+                    <label style="display:flex; gap:8px; align-items:center; font-size:0.88rem; color:#415056;">
+                      <input type="checkbox" ${checked ? "checked" : ""} onchange="localStorage.setItem('${key(id)}', this.checked ? '1' : '0')">
+                      <span>${item}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBudget() {
+      const table = document.getElementById("budgetTable");
+      table.innerHTML = budgetItems.map(([id, label]) => {
+        const value = localStorage.getItem(key("budget_" + id)) || "";
+        return `
+          <div class="budget-row">
+            <label for="budget-${id}">${label}</label>
+            <input id="budget-${id}" inputmode="decimal" type="number" min="0" step="0.01" value="${value}" placeholder="0,00" oninput="saveBudget('${id}', this.value)">
+          </div>
+        `;
+      }).join("");
+      updateBudgetTotal();
+    }
+
+    function saveBudget(id, value) {
+      localStorage.setItem(key("budget_" + id), value);
+      updateBudgetTotal();
+    }
+
+    function updateBudgetTotal() {
+      const total = budgetItems.reduce((sum, [id]) => {
+        const raw = localStorage.getItem(key("budget_" + id));
+        const value = Number(String(raw || "0").replace(",", "."));
+        return sum + (Number.isFinite(value) ? value : 0);
+      }, 0);
+
+      document.getElementById("budgetTotal").textContent = formatEuro(total);
+      document.getElementById("budgetPerPerson").textContent = formatEuro(total / 4);
+    }
+
+    function resetBudget() {
+      const ok = confirm("Zerar todos os valores de orçamento?");
+      if (!ok) return;
+      budgetItems.forEach(([id]) => localStorage.removeItem(key("budget_" + id)));
+      renderBudget();
+      showToast("Orçamento zerado.");
+    }
+
+    function formatEuro(value) {
+      return value.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+    }
+
+    function renderMainMaps() {
+      const container = document.getElementById("mainMaps");
+      container.innerHTML = mainMapItems.map(([name, query]) => `
+        <div class="photo-card">
+          <h3>${name}</h3>
+          <div class="photo-meta">${query}</div>
+          <div class="photo-actions">
+            <a class="map-btn" target="_blank" rel="noopener" href="${mapsUrl(query)}">Abrir Maps</a>
+            <button class="copy-btn" onclick="copyText('${escapeQuotes(query)}')">Copiar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openMainMaps() {
+      scrollToId("maps");
+      showToast("Mapas principais logo abaixo.");
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Copiado.");
+      } catch (error) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("Copiado.");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function boot() {
+      renderQuickChecklists();
+      renderDays();
+      renderPhotos();
+      renderBudget();
+      renderMainMaps();
+      updateProgress();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
